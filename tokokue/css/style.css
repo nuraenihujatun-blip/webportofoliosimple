@@ -1,0 +1,94 @@
+/* pengaturan umum */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande", "Lucida Sans", Arial, sans-serif;
+    background-color: #fff0f3; /* Pink sangat lembut untuk latar belakang */
+    margin: 0;
+}
+
+/* header */
+header {
+    background-color: #d81b60; /* Warna Pink Tua Elegan */
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+/* navbar */
+nav {
+    background-color: #ff4081; /* Warna Pink Cerah */
+    text-align: center;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+/* main */
+main {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 20px;
+}
+
+/* banner */
+.banner {
+    background-color: #ffe4e8; /* Pink Pastel Soft */
+    text-align: center;
+    padding: 45px 20px;
+    border-radius: 10px;
+    margin-bottom: 35px;
+}
+
+.tombol {
+    display: inline;
+    background-color: #ff4081;
+    color: white;
+    text-decoration: none;
+    padding: 12px 10px;
+    border-radius: 5px;
+}
+
+.tombol:hover {
+    background-color: #c2185b; /* Efek hover pink sedikit gelap */
+}
+
+/* daftar produk */
+.daftar-produk {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.produk {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(216, 27, 96, 0.15); /* Bayangan bernuansa pink lembut */
+}
+
+.tentang, .kontak {
+    background-color: white;
+    padding: 20px 15px;
+    border-radius: 10px;
+    margin-top: 25px;
+}
+
+/* footer */
+footer {
+    text-align: center;
+    background-color: #d81b60;
+    color: white;
+    padding: 25px;
+}

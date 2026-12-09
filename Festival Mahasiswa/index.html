@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Website Festival Kreativitas Mahasiswa 2026">
+    <title>Festival Kreativitas Mahasiswa 2026</title>
+    <style>
+        :root {
+            --primary: #1746a2;
+            --primary-dark: #102f70;
+            --accent: #f4b400;
+            --bg: #f4f7fb;
+            --text: #243047;
+            --muted: #64748b;
+            --white: #ffffff;
+            --border: #dce4ef;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.6;
+        }
+        header {
+            padding: 42px 20px;
+            text-align: center;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--primary-dark), #2874d0);
+        }
+        header h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 4vw, 2.7rem); }
+        header p { margin: 0; color: #e8efff; }
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 12px 16px;
+            background: var(--white);
+            box-shadow: 0 3px 12px rgba(20, 40, 80, .10);
+        }
+        nav a {
+            display: inline-block;
+            padding: 9px 15px;
+            border-radius: 7px;
+            color: var(--primary-dark);
+            text-decoration: none;
+            font-weight: 700;
+            transition: .2s;
+        }
+        nav a:hover, nav a.active {
+            color: var(--white);
+            background: var(--primary);
+        }
+        main {
+            width: min(1100px, calc(100% - 32px));
+            margin: 30px auto;
+        }
+        section {
+            margin-bottom: 28px;
+            padding: 28px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(30, 55, 90, .05);
+            scroll-margin-top: 90px;
+        }
+        section h2 {
+            margin-top: 0;
+            padding-bottom: 10px;
+            color: var(--primary-dark);
+            border-bottom: 3px solid var(--accent);
+        }
+        h3 { color: var(--primary-dark); }
+        .welcome-box {
+            padding: 18px 20px;
+            background: #edf4ff;
+            border-left: 5px solid var(--primary);
+            border-radius: 8px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+        }
+        .info-card {
+            padding: 18px;
+            background: #f8faff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+        .info-card h3 { margin-top: 0; }
+        .juri-card {
+            display: flex;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+        .juri-photo {
+            width: 210px;
+            max-width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #e8edf5;
+        }
+        .juri-details { flex: 1; min-width: 260px; }
+        .juri-table, .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .juri-table td {
+            padding: 9px 10px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        .juri-table .label {
+            width: 165px;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .aspek-list { padding-left: 22px; }
+        .aspek-list li { margin-bottom: 8px; }
+        .table-wrap { width: 100%; overflow-x: auto; }
+        .schedule-table th, .schedule-table td {
+            padding: 12px;
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+        .schedule-table th {
+            color: var(--white);
+            background: var(--primary);
+            text-align: center;
+        }
+        .schedule-table tbody tr:nth-child(even) { background: #f2f6fc; }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+        .gallery-card {
+            margin: 0;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fff;
+        }
+        .gallery-card img {
+            display: block;
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            background: #e8edf5;
+        }
+        .gallery-card p { padding: 0 14px; }
+        .video-wrapper {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .video-wrapper video {
+            display: block;
+            width: 100%;
+            max-height: 450px;
+            background: #000;
+            border-radius: 8px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+        .form-group { display: flex; flex-direction: column; gap: 7px; }
+        .form-group label { font-weight: 700; }
+        .form-group input:not([type="radio"]),
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font: inherit;
+            background: #fff;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: 2px solid #9bbcff;
+            border-color: var(--primary);
+        }
+        .radio-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding: 8px 0;
+        }
+        .full-width { grid-column: 1 / -1; }
+        .btn-submit {
+            margin-top: 20px;
+            padding: 12px 22px;
+            border: 0;
+            border-radius: 8px;
+            color: #fff;
+            background: var(--primary);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-submit:hover { background: var(--primary-dark); }
+        footer {
+            padding: 20px;
+            text-align: center;
+            color: #e8efff;
+            background: var(--primary-dark);
+        }
+        footer p { margin: 0; }
+        @media (max-width: 650px) {
+            header { padding: 30px 16px; }
+            nav { gap: 4px; }
+            nav a { padding: 8px 10px; font-size: .9rem; }
+            main { width: min(100% - 20px, 1100px); margin: 18px auto; }
+            section { padding: 19px 15px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: auto; }
+            .juri-table .label { width: 125px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Festival Kreativitas Mahasiswa 2026</h1>
+        <p>Wadah Inovasi, Kewirausahaan, dan Bazar Praktik Jualan Produk Mahasiswa</p>
+    </header>
+
+    <nav aria-label="Navigasi utama">
+        <a href="#home" class="active">Home</a>
+        <a href="#juri">Juri</a>
+        <a href="#jadwal">Jadwal</a>
+        <a href="#dokumentasi">Dokumentasi</a>
+        <a href="#registrasi">Registrasi</a>
+    </nav>
+
+    <main>
+        <!-- BAGIAN HOME -->
+        <section id="home">
+            <h2>Selamat Datang</h2>
+            <div class="welcome-box">
+                <p><strong>Selamat datang di Website Resmi Festival Kreativitas Mahasiswa 2026!</strong>
+                Kegiatan ini diselenggarakan untuk memfasilitasi minat wirausaha, memamerkan hasil karya inovatif,
+                serta memberikan pengalaman langsung kepada mahasiswa dalam praktik jualan dan pemasaran produk kreatif.</p>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>🎯 Tujuan Festival</h3>
+                    <p>Mendorong jiwa kewirausahaan mahasiswa, mengasah keterampilan pemasaran produk berbasis digital,
+                    serta memberikan pengalaman nyata dalam mengelola booth bazar usaha.</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>📌 Jenis Kegiatan</h3>
+                    <ul>
+                        <li>Bazar &amp; Praktik Jualan Produk Mahasiswa</li>
+                        <li>Kompetisi Inovasi Bisnis Digital</li>
+                        <li>Workshop Kewirausahaan Teknologi</li>
+                        <li>Pameran Produk Kreatif Mahasiswa</li>
+                    </ul>
+                </div>
+
+                <div class="info-card">
+                    <h3>💡 Manfaat Partisipasi</h3>
+                    <ul>
+                        <li>Pengalaman langsung mengelola booth &amp; promosi jualan</li>
+                        <li>Mendapatkan sertifikat resmi tingkat kampus</li>
+                        <li>Umpan balik langsung dari juri profesional</li>
+                        <li>Memperluas jaringan bisnis antar mahasiswa</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN JURI: menggunakan data dari halaman2.html -->
+        <section id="juri">
+            <h2>Profil Dewan Juri</h2>
+            <div class="juri-card">
+                <img src="img/juri.jpeg" alt="Foto Arip Kristiyanto, S.Kom., M.Kom." class="juri-photo">
+
+                <div class="juri-details">
+                    <table class="juri-table">
+                        <tbody>
+                            <tr>
+                                <td class="label">Nama Juri</td>
+                                <td>: <strong>Arip Kristiyanto, S.Kom., M.Kom.</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="label">Jabatan</td>
+                                <td>: Dosen Prodi Sistem Informasi</td>
+                            </tr>
+                            <tr>
+                                <td class="label">Institusi</td>
+                                <td>: Universitas Pamulang Serang</td>
+                            </tr>
+                            <tr>
+                                <td class="label">Bidang Keahlian</td>
+                                <td>: Rekayasa Perangkat Lunak, Sistem Informasi &amp; Bisnis Digital</td>
+                            </tr>
+                            <tr>
+                                <td class="label">Kategori Penilaian</td>
+                                <td>: Inovasi Digital &amp; Kewirausahaan Mahasiswa</td>
+                            </tr>
+                            <tr>
+                                <td class="label">Deskripsi</td>
+                                <td>: Akademisi dan praktisi teknologi informasi yang berpengalaman dalam membimbing
+                                serta mengevaluasi proyek-proyek inovatif mahasiswa, pengembangan sistem, serta
+                                transformasi bisnis digital di lingkungan kampus.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3>Aspek Penilaian Bazar &amp; Inovasi:</h3>
+                    <ol class="aspek-list">
+                        <li><strong>Orisinalitas &amp; Kreativitas:</strong> Keunikan ide produk, keaslian karya inovasi,
+                        serta kreativitas dalam penyajian booth/stan bazar.</li>
+                        <li><strong>Penerapan Bisnis Digital:</strong> Penggunaan teknologi pendukung (seperti QRIS,
+                        e-katalog, atau promosi media sosial) dan pengemasan produk yang modern.</li>
+                        <li><strong>Kelayakan &amp; Daya Tarik Pasar:</strong> Kualitas produk, potensi keberlanjutan usaha,
+                        strategi pemasaran langsung, serta interaksi dengan pengunjung.</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN JADWAL: data sama pada halaman3.html dan jadwa.html -->
+        <section id="jadwal">
+            <h2>Jadwal Kegiatan</h2>
+            <div class="table-wrap">
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th rowspan="2">NO</th>
+                            <th rowspan="2">Materi Pembicara</th>
+                            <th rowspan="2">Penanggung Jawab</th>
+                            <th colspan="2">Jadwal</th>
+                        </tr>
+                        <tr>
+                            <th>Hari</th>
+                            <th>Jam</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Pembukaan Festival</td>
+                            <td>Andi Saputra, M.Kom.</td>
+                            <td>Senin</td>
+                            <td>08.00–09.30</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Presentasi Inovasi Digital</td>
+                            <td>Budi Santoso, M.Kom.</td>
+                            <td>Senin</td>
+                            <td>09.30–11.00</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Pameran Karya Mahasiswa</td>
+                            <td>Siti Rahma, M.Kom.</td>
+                            <td>Selasa</td>
+                            <td>08.00–09.30</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td>Pengumuman Pemenang</td>
+                            <td>Dedi Kurniawan, M.Kom.</td>
+                            <td>Selasa</td>
+                            <td>09.30–11.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- BAGIAN DOKUMENTASI: menggunakan file foto dan video lokal dari halaman4.html -->
+        <section id="dokumentasi">
+            <h2>Dokumentasi Kegiatan</h2>
+            <div class="gallery-grid">
+                <div class="gallery-card">
+                    <img src="img/foto1.jpeg" alt="Sesi Pematerian Workshop" class="img-kelas">
+                    <p>Suasana Sesi Pematerian &amp; Presentasi Workshop</p>
+                </div>
+                <div class="gallery-card">
+                    <img src="img/foto2.jpeg" alt="Bazar &amp; Praktik Jualan Mahasiswa" class="img-bazar">
+                    <p>Kegiatan Bazar Praktik Jualan &amp; Pameran Produk Mahasiswa</p>
+                </div>
+            </div>
+
+            <h3>Video Highlight Kegiatan</h3>
+            <div class="video-wrapper">
+                <video controls preload="metadata">
+                    <source src="video/video.mp4" type="video/mp4">
+                    Browser kamu tidak mendukung pemutaran video.
+                </video>
+            </div>
+        </section>
+
+        <!-- BAGIAN REGISTRASI -->
+        <section id="registrasi">
+            <h2>Formulir Registrasi Peserta</h2>
+            <form action="#" method="POST">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap:</label>
+                        <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nim">NIM:</label>
+                        <input type="text" id="nim" name="nim" placeholder="Masukkan Nomor Induk Mahasiswa" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" placeholder="contoh@mahasiswa.ac.id" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Jenis Kelamin:</label>
+                        <div class="radio-container">
+                            <label><input type="radio" name="jenis_kelamin" value="Laki-laki" required> Laki-laki</label>
+                            <label><input type="radio" name="jenis_kelamin" value="Perempuan"> Perempuan</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sesi">Pilihan Sesi:</label>
+                        <select id="sesi" name="sesi" required>
+                            <option value="">-- Pilih Sesi Kegiatan --</option>
+                            <option value="Sesi 1: Presentasi Inovasi Digital">Sesi 1: Presentasi Inovasi Digital (Senin)</option>
+                            <option value="Sesi 2: Pameran &amp; Bazar Praktik Jualan">Sesi 2: Pameran &amp; Bazar Praktik Jualan (Selasa)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Status Peserta:</label>
+                        <select id="status" name="status" required>
+                            <option value="">-- Pilih Status Peserta --</option>
+                            <option value="Mahasiswa Internal">Mahasiswa Internal</option>
+                            <option value="Mahasiswa Eksternal">Mahasiswa Eksternal</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="minat">Pengalaman atau Minat Bisnis Digital / Jualan:</label>
+                        <textarea id="minat" name="minat" rows="4"
+                            placeholder="Ceritakan pengalaman jualan atau rencana produk bisnis digital yang ingin Anda tampilkan..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit">Registrasi Sekarang</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Panitia Festival Kreativitas Mahasiswa. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Menandai menu navigasi sesuai bagian yang sedang dibuka.
+        const navLinks = document.querySelectorAll('nav a');
+        const pageSections = document.querySelectorAll('main section');
+
+        function updateActiveMenu() {
+            let currentSection = 'home';
+            const scrollPosition = window.scrollY + 130;
+
+            pageSections.forEach((section) => {
+                if (scrollPosition >= section.offsetTop) {
+                    currentSection = section.id;
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.toggle('active', link.getAttribute('href') === '#' + currentSection);
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveMenu);
+        window.addEventListener('load', updateActiveMenu);
+        navLinks.forEach((link) => {
+            link.addEventListener('click', () => {
+                navLinks.forEach((item) => item.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

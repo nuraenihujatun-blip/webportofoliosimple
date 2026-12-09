@@ -1,0 +1,362 @@
+/* RESET & VARIABEL WARNA */
+:root {
+    --primary-color: #1e3d59;
+    --secondary-color: #17b978;
+    --secondary-hover: #128153;
+    --bg-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --border-color: #e0e0e0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* HEADER & NAVBAR */
+header {
+    background: linear-gradient(135deg, #1e3d59 0%, #17b978 100%);
+    color: #ffffff;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 15px;
+    opacity: 0.9;
+}
+
+nav {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    padding: 12px 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    color: var(--primary-color);
+    text-decoration: none;
+    padding: 8px 18px;
+    margin: 0 4px;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+nav a:hover, nav a.active {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+}
+
+/* MAIN CONTENT */
+main {
+    max-width: 950px;
+    width: 90%;
+    margin: 35px auto;
+    padding: 30px;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    flex: 1;
+}
+
+h2 {
+    color: var(--primary-color);
+    border-left: 5px solid var(--secondary-color);
+    padding-left: 12px;
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+h3 {
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    font-size: 17px;
+}
+
+/* HALAMAN HOME */
+.welcome-box {
+    background-color: #eef9f5;
+    border: 1px solid #c8efe0;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.info-card {
+    background: #fdfdfd;
+    border: 1px solid var(--border-color);
+    padding: 18px;
+    border-radius: 8px;
+    border-top: 4px solid var(--secondary-color);
+}
+
+.info-card ul {
+    margin-left: 18px;
+}
+
+/* HALAMAN JURI */
+.juri-card {
+    display: flex;
+    gap: 25px;
+    border: 1px solid var(--border-color);
+    padding: 25px;
+    border-radius: 12px;
+    background-color: #fafafa;
+    align-items: flex-start;
+}
+
+.juri-photo {
+    width: 180px;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 3px solid var(--secondary-color);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.juri-details {
+    flex: 1;
+}
+
+.juri-table {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.juri-table td {
+    padding: 6px 0;
+    vertical-align: top;
+}
+
+.juri-table td.label {
+    font-weight: 600;
+    width: 150px;
+    color: var(--primary-color);
+}
+
+.aspek-list {
+    margin-left: 20px;
+    margin-top: 8px;
+}
+
+/* HALAMAN JADWAL (TABEL) */
+.schedule-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.schedule-table th, .schedule-table td {
+    border: 1px solid var(--border-color);
+    padding: 12px 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.schedule-table th {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 13px;
+}
+
+.schedule-table tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.schedule-table tbody tr:hover {
+    background-color: #eef9f5;
+}
+
+/* HALAMAN DOKUMENTASI */
+/* HALAMAN DOKUMENTASI GALERI */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.gallery-card {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 280px; /* Dipertinggi sedikit agar cakupan foto lebih luas */
+    object-fit: cover;
+    display: block;
+}
+
+/* Pengaturan fokus posisi foto */
+.img-kelas {
+    object-position: center top; /* Fokus ke atas agar layar presentasi kelihatan */
+}
+
+.img-bazar {
+    object-position: center bottom; /* Fokus ke bawah agar meja jualan & QRIS kelihatan */
+}
+
+.gallery-card p {
+    padding: 12px;
+    text-align: center;
+    font-weight: 600;
+    color: var(--primary-color);
+    background-color: #fdfdfd;
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* HALAMAN REGISTRASI (FORM) */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group.full-width {
+    grid-column: span 2;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--primary-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(23, 185, 120, 0.15);
+}
+
+.radio-container {
+    display: flex;
+    gap: 20px;
+    margin-top: 8px;
+}
+
+.radio-container label {
+    font-weight: normal;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-submit {
+    background-color: var(--secondary-color);
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-submit:hover {
+    background-color: var(--secondary-hover);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 18px 0;
+    background-color: var(--primary-color);
+    color: #ffffff;
+    font-size: 13px;
+    margin-top: auto;
+}
+
+/* RESPONSIVE DESAIN */
+@media (max-width: 768px) {
+    nav {
+        flex-wrap: wrap;
+    }
+    .juri-card {
+        flex-direction: column;
+        align-items: center;
+    }
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .form-group.full-width {
+        grid-column: span 1;
+    }
+}
